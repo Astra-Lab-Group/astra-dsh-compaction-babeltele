@@ -12,12 +12,12 @@ The range is replaced by a notation the **model itself** produces: a single LLM 
 |---|---|---|
 | `lossless` | **false** | detail is deliberately discarded |
 | `auditable` | **false** | humans cannot read the notation: the user cannot audit what was compressed away |
-| `modelDependent` | **true** | decoding depends on the encoding model; another model may not decode it |
+| `modelDependent` | **true** | decoding quality depends on the encoding/reading model pair. The paper's cross-model experiments show a different model *can* read another's notation, but transfer is not universal: it varies strongly with which model compresses and which reads. Declared `true` conservatively; the practical risk is degraded decode quality, not guaranteed illegibility. |
 
 ## Hard constraints
 
 1. **Never the default.** The loader refuses a profile that selects this backend without an explicit experimental flag.
-2. **Model switch requires re-declaration.** A session that forked to a different model must re-declare the backend; the digest of one model is not a promise for another.
+2. **Model switch requires re-declaration.** A session that forked to a different model must re-declare the backend: cross-model reading is possible but pair-sensitive, so another model's decode quality is not a promise.
 3. **No silent use.** Decision records carry `backend: babeltele`, `auditable: false`; the log makes the trade visible.
 4. **Retrieval falls back to the base tool.** This backend contributes no tools of its own.
 

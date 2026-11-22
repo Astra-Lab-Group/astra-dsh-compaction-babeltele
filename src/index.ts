@@ -5,7 +5,9 @@ import type { SummarizationInput, SummaryResult } from 'astra-dsh-compaction/sum
 
 /**
  * Declared capabilities (see the distribution contract): lossy by
- * construction, not human-auditable, decoding depends on the encoding model.
+ * construction, not human-auditable. Cross-model reading is possible (the
+ * paper's finding) but pair-sensitive, so model dependence is declared
+ * conservatively.
  */
 export const capabilities = {
   lossless: false,
