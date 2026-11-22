@@ -1,5 +1,6 @@
 import type { ContentBlock } from '@deepseek-ai/dsh-llm'
 import type { Agent } from '@deepseek-ai/dsh-agent'
+import type { Context } from '@deepseek-ai/cordis'
 import BasicCompactionEngine from 'astra-dsh-compaction'
 import type { SummarizationInput, SummaryResult } from 'astra-dsh-compaction/summary'
 
@@ -40,6 +41,13 @@ export class BabelTeleCompactionEngine extends BasicCompactionEngine {
   readonly provenance = {
     promptVersion: PROMPT_VERSION,
     promptDigest: promptDigest(),
+  }
+
+  constructor(ctx: Context, config: Record<string, unknown> = {}) {
+    if ((config as { experimental?: boolean }).experimental !== true) {
+      throw new Error('babeltele is experimental: set experimental: true to select it')
+    }
+    super(ctx, config)
   }
 
   protected override async summarize(
