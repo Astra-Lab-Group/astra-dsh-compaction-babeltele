@@ -26,7 +26,7 @@ export {
   declarePrompt,
   promptDigest,
 } from './prompt.ts'
-import { BABELTELE_INSTRUCTION } from './prompt.ts'
+import { BABELTELE_INSTRUCTION, PROMPT_VERSION, promptDigest } from './prompt.ts'
 
 /**
  * Experimental backend: prompt-driven dense encoding. No external service and
@@ -36,6 +36,12 @@ import { BABELTELE_INSTRUCTION } from './prompt.ts'
  * new declaration; decision records make the non-auditable trade visible.
  */
 export class BabelTeleCompactionEngine extends BasicCompactionEngine {
+  /** Recorded on every decision: which prompt, and which model pair, wrote it. */
+  readonly provenance = {
+    promptVersion: PROMPT_VERSION,
+    promptDigest: promptDigest(),
+  }
+
   protected override async summarize(
     input: SummarizationInput,
     agent: Agent,
