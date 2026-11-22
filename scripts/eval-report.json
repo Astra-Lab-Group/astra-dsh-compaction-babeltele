@@ -1,0 +1,28 @@
+{
+  "prompt": {
+    "version": "babeltele/v1",
+    "digest": "9987cdd516b71b91"
+  },
+  "fixture": "/home/alrcatraz/Projects/dsh-projects/astra-dsh-compaction-babeltele/test/fixtures/conversation.json",
+  "generatedAt": "2026-11-22T10:43:04.159Z",
+  "modelEncoded": false,
+  "originalChars": 727,
+  "rows": [
+    {
+      "encoding": "baseline",
+      "chars": 89,
+      "estTokens": 23,
+      "identifiersKept": 2,
+      "identifiersTotal": 8,
+      "retention": 0.25
+    },
+    {
+      "encoding": "proxy",
+      "chars": 104,
+      "estTokens": 26,
+      "identifiersKept": 8,
+      "identifiersTotal": 8,
+      "retention": 1
+    }
+  ]
+}

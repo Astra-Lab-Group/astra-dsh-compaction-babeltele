@@ -16,17 +16,17 @@ export const capabilities = {
 } as const
 
 /**
- * The BabelTele instruction: re-encode the conversation into a dense notation
- * whose only reader is a model. Re-derived from the BabelTele concept
- * (arXiv 2606.19857); no paper code is used.
+ * The instruction and its version live in `prompt.ts`: the wording is part of
+ * the contract, so it carries a version and a digest that decision records and
+ * evaluation reports can name.
  */
-export const BABELTELE_INSTRUCTION = [
-  'Re-encode the preceding conversation into your own dense compact notation.',
-  'Rules: drop prose and pleasantries; keep every fact, decision, identifier,',
-  'path, command, number, and unresolved question; use your own symbols;',
-  'emit only the notation, never an explanation. The reader is a model,',
-  'not a human: readability is not required, decodability is.',
-].join(' ')
+export {
+  BABELTELE_INSTRUCTION,
+  PROMPT_VERSION,
+  declarePrompt,
+  promptDigest,
+} from './prompt.ts'
+import { BABELTELE_INSTRUCTION } from './prompt.ts'
 
 /**
  * Experimental backend: prompt-driven dense encoding. No external service and

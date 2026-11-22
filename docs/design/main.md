@@ -14,6 +14,24 @@ The range is replaced by a notation the **model itself** produces: a single LLM 
 | `auditable` | **false** | humans cannot read the notation: the user cannot audit what was compressed away |
 | `modelDependent` | **true** | decoding quality depends on the encoding/reading model pair. The paper's cross-model experiments show a different model *can* read another's notation, but transfer is not universal: it varies strongly with which model compresses and which reads. Declared `true` conservatively; the practical risk is degraded decode quality, not guaranteed illegibility. |
 
+## Prompt versioning
+
+The instruction is contract, not configuration. It carries a version
+(`babeltele/v1`) and a digest; a session records the pair, and a wording change
+is a version bump. The module `src/prompt.ts` is the only place the wording
+lives, and `declarePrompt()` is what a decision record or an evaluation report
+should cite.
+
+## Evaluation
+
+`pnpm eval` runs `scripts/eval.ts` over a fixture conversation and compares the
+lossy baseline, a deterministic proxy encoding, and (when a route is
+configured) the model's own encoding. It reports characters, an estimated token
+count and identifier retention. The proxy stands in when no model is available:
+it is a measurement of the encoding target, not a claim about the model.
+Nothing in the harness calls a model unless `BABELTELE_EVAL_LLM=1` and
+`AIGATE_BASE_URL` / `AIGATE_EXECUTABLE_KEY` are set.
+
 ## Hard constraints
 
 1. **Never the default.** The loader refuses a profile that selects this backend without an explicit experimental flag.
