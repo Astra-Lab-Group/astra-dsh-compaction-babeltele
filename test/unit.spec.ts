@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import BabelTeleCompactionEngine, { BABELTELE_INSTRUCTION, capabilities } from '../src/index.ts'
-import BasicCompactionEngine from 'astra-dsh-compaction'
+import BasicCompactionEngine from '@astra-lab-group/astra-dsh-compaction'
 
 // Unit surface: the experimental constraints and the encoder prompt.
 // Decoding behaviour is model-dependent by design and is evaluated
